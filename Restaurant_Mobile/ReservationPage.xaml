@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Restaurant_Mobile.ReservationPage"
+             Title="Detalii Rezervare">
+
+    <VerticalStackLayout Spacing="20" Padding="30">
+
+        <Label Text="Data și Ora:" FontSize="18" FontAttributes="Bold" />
+        <!-- Data Binding pentru data si ora -->
+        <DatePicker Date="{Binding ReservationDate}" />
+        <TimePicker Time="{Binding ReservationDate}" />
+
+        <Label Text="Număr de persoane:" FontSize="18" FontAttributes="Bold" />
+        <!-- Input numeric pentru numarul de persoane -->
+        <Entry Text="{Binding NumberOfPeople}" 
+               Keyboard="Numeric" 
+               Placeholder="Ex: 4" />
+
+        <!-- Butoanele care apeleaza functiile din C# -->
+        <Button Text="Salvează" 
+                BackgroundColor="Green" 
+                TextColor="White" 
+                Clicked="OnSaveClicked" />
+
+        <Button Text="Anulează Rezervarea" 
+                BackgroundColor="Red" 
+                TextColor="White" 
+                Clicked="OnDeleteClicked" />
+
+    </VerticalStackLayout>
+</ContentPage>

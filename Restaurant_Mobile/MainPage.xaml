@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Restaurant_Mobile.MainPage"
+             Title="Meniu Restaurant">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="10">
+
+        <!-- Butonul de incarcare -->
+        <Button x:Name="LoadBtn" 
+                Text="Incarca Categorii" 
+                Clicked="OnLoadClicked" 
+                BackgroundColor="#512BD4" 
+                TextColor="White"
+                Grid.Row="0"/>
+
+        <!-- Lista unde apar categoriile -->
+        <ListView x:Name="CategoryListView" Grid.Row="1" ItemTapped="OnCategoryTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Name}" TextColor="Black" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+    </Grid>
+
+</ContentPage>

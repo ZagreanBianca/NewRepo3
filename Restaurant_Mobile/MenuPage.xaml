@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Restaurant_Mobile.MenuPage"
+             Title="{Binding Name}">
+    <!-- Titlul paginii va fi numele categoriei (ex: Pizza) -->
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20">
+            <Label Text="Produse disponibile:" FontSize="18" FontAttributes="Bold" Margin="0,0,0,10"/>
+
+            <ListView x:Name="MenuListView" RowHeight="80">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <VerticalStackLayout Padding="10">
+                                <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+                                <Label Text="{Binding Price, StringFormat='Preț: {0} RON'}" TextColor="Gray"/>
+                                <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation"/>
+                            </VerticalStackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
